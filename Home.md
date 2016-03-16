@@ -1,4 +1,4 @@
-# API Reference#
+# .dz() API Reference#
 ##Introduction
 D3 is very good at ingesting data. For example:
 * [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
