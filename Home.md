@@ -16,6 +16,7 @@ I needed a way to:
 * Filter and group rows arbitrarily
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
+* Extract multiple views, based on different row/column selections) from the same base data
 * Output the data in d3 form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
 * Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
 
@@ -35,26 +36,26 @@ Not yet available because it's undergoing testing.
 
 ## Example JSON objects
 The total population of all possible columns
-    datacolumns = [
-                {field:"Location",shorttext:"Shop",type:"string"},
-                {field:"Year",shorttext:"Year",type:"string"},
-                {field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},
-                {field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},
-                {field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return d["Apricots"];
-                    }},
-                {field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return (d["Apples"] * 10000);
-                    }
-                },
-                {field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;
-                    }
-                }
-            ];
+        `datacolumns = [`
+                `{field:"Location",shorttext:"Shop",type:"string"},`
+                `{field:"Year",shorttext:"Year",type:"string"},`
+                `{field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},`
+                `{field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},`
+                `{field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",`
+                    `calculator: function (d) {`
+                        `return d["Apricots"];`
+                    `}},`
+                `{field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",`
+                    `calculator: function (d) {`
+                        `return (d["Apples"] * 10000);`
+                    `}`
+                `},`
+                `{field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",`
+                    `calculator: function (d) {`
+                        `return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;`
+                    `}`
+                `}`
+            `];`
             
 The columns that appear in the output dataset:
             columns = {
