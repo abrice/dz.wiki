@@ -4,20 +4,22 @@ D3 is very good at ingesting data. For example:
 * [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
 * [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json) to injest a JSON file locally
 
-Then d3 and javascript can be used to arbitrarily manipulate the data that has just been ingested. Fantastic.
+Then d3 and javascript can be used to arbitrarily manipulate and then graphically present the data that has just been ingested. Fantastic. It really is. 
 
-The challenge is that I then spend a lot of time doing that data manipulation. It gets worse if I'm at the data-play stage where I'm testing out various calculations and flows of data so columns get added/removed, data gets filtered and grouped, etc, etc. And all this is before I get to the really fun part of d3-ing the data graphically. Which often means changing the shape of the data from table/row to hierarchical or having multiple shapes so a dendrogram can be also have a table of its underlying data on the same page. With some nice sub-charts as well.
+The challenge though is that I spend a lot of time doing that data manipulation bit. It gets worse if I'm at the data-play stage where I'm testing out various calculations and flows of data so columns get added/removed, data gets filtered and grouped, etc, etc. And all this is before I get to the really fun part of d3-ing the data graphically. Which often then means changing the shape of the data from table/row to hierarchical or having multiple shapes so a dendrogram can also have a table of its own underlying data on the same page. With some nice sub-charts as well. I seem to forever be reformatting data. 
 
-Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table actually takes time. And if you change your mind, you have to do it again.
+Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table into .csv/.json takes time. And if you change your mind, you have to do it all again. And again. And if you actually need a hierarchical data structure, good luck...
 
 I needed a way to:
-* Easily ingest data ==> d3! Easy, effective, and brilliant
+* Easily ingest data. Solution ==> d3! Easy, effective, and brilliant
 * Create new data elements based on whatever calculations seemed appropriate
-* Filter rows arbitrarily
+* Filter and group rows arbitrarily
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
 * Output the data in d3 form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
-* Draw neat charts ==> d3! Easy, effective, and brilliant
+* Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
+
+And do it all through some sort of structured API-like interface. 
 
 ## What does .dz() do? 
 .dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
@@ -30,3 +32,71 @@ I needed a way to:
 * If the data shape that is needed is key/value[] hierarchical or name/children[] hierarchical then the data in that format will be returned via .dz().hierarchicaldata("keyvalue") or .dz().hierarchicaldata("namechildren")
 ## Where is it?
 Not yet available because it's undergoing testing. 
+
+## Example JSON objects
+The total population of all possible columns
+    datacolumns = [
+                {field:"Location",shorttext:"Shop",type:"string"},
+                {field:"Year",shorttext:"Year",type:"string"},
+                {field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},
+                {field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},
+                {field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return d["Apricots"];
+                    }},
+                {field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return (d["Apples"] * 10000);
+                    }
+                },
+                {field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;
+                    }
+                }
+            ];
+            
+The columns that appear in the output dataset:
+            columns = {
+                values: [
+                    {field:"Apples",aggregation:"sum"},
+                    {field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, 
+                    {field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {
+                        var retvalue = 0;
+                        for (var i = 0; i < d.length; i++) {
+                            retvalue += +d[i]/2;
+                        }
+                        return retvalue;
+                    }}
+                ]
+            };
+            
+Filter out rows where the location is Singapore (no offence!) plus an arbitrary numeric filter:
+            rows = {
+                filters: [
+                    {filter: function (d) {
+                            if (d["Location"] === "Singapore") {
+                                return false;
+                            }
+                            return true;
+                        }
+                    }
+                    {filter: function (d) {
+                            if (d["Apples"] >22 && +d["Apples"]===+d["Apricots"]) {
+                                return true;
+                            }
+                        }
+                    }
+                ],
+                
+Group rows into an arbitrary number of levels:
+                groups: [
+                    {field:"Year",sort:false},
+                    {field:"Location",sort:true}
+                ]
+            };
+
+## Under the covers
+* Row grouping uses d3.nest()
+* Aggregation calculations use d3.mean(), d3.sum(), etc
+* D3 is required, no other dependencies are present
