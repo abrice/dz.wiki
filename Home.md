@@ -92,10 +92,10 @@ Filter out rows where the location is Singapore (no offence!) plus an arbitrary 
                 `]`
                 
 Group rows into an arbitrary number of levels:
-`   ` groups: [``
-        ``{field:"Year",sort:false},``
-        ``{field:"Location",sort:true}``
-    ``];``
+    `groups: [
+        {field:"Year",sort:false},
+        {field:"Location",sort:true}
+    ];`
 
 ## Under the covers
 * Row grouping uses d3.nest()
