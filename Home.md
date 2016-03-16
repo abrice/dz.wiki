@@ -1,8 +1,8 @@
 # API Reference#
 ##Introduction
 D3 is very good at ingesting data. For example:
-*[d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
-*[d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json) to injest a JSON file locally
+* [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
+* [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json) to injest a JSON file locally
 
 Then d3 and javascript can be used to arbitrarily manipulate the data that has just been ingested. Fantastic.
 
@@ -17,7 +17,7 @@ I needed a way to:
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
 * Output the data in d3 form:
-** row/column array
-** key/value[] hierarchical
-** name/children[] hierarchical
++ row/column array
++ key/value[] hierarchical
++ name/children[] hierarchical
 
