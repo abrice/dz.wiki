@@ -11,13 +11,12 @@ The challenge is that I then spend a lot of time doing that data manipulation. I
 Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table actually takes time. And if you change your mind, you have to do it again.
 
 I needed a way to:
-* easily ingest data ==> d3! Easy, effective, and brilliant
+* Easily ingest data ==> d3! Easy, effective, and brilliant
 * Create new data elements based on whatever calculations seemed appropriate
 * Filter rows arbitrarily
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
-* Output the data in d3 form:
-*     row/column array
-*     key/value[] hierarchical
-*     name/children[] hierarchical
+* Output the data in d3 form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
+* Draw neat charts ==> d3! Easy, effective, and brilliant
 
+ 
