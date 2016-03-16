@@ -23,5 +23,10 @@ I needed a way to:
 .dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
 * data is read in using a separate processes such as d3.csv()
 * and is passed in (.dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
-* An array of columns is passed in (.dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any calculations that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available. 
-* An array of row groupings and filters is passed in (.dz().rows(rows)) 
+* An array of columns is passed in (.dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any new calculator columns that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available.
+* An array of row groupings and filters is passed in (.dz().rows(rows)). Groupings result in nested data while filters exclude rows from the final data set.
+* An array of columns is passed in (.dz().columns(columns)). These are the columns that will appear in the final dataset. This subset of columns-model separates the calculate from the present at a data level.
+* .dz().data() is always returned. This is the final dataset in row/column key/value format in whatever state it is in when called. Obviously it's the version after applying .columns and .rows that is probably the one that is needed.
+* If the data shape that is needed is key/value[] hierarchical or name/children[] hierarchical then the data in that format will be returned via .dz().hierarchicaldata("keyvalue") or .dz().hierarchicaldata("namechildren")
+## Where is it?
+Not yet available because it's undergoing testing. 
