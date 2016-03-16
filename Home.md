@@ -18,6 +18,6 @@ I needed a way to:
 * Easily format the data in those columns
 * Output the data in d3 form:
 + row/column array
-+ key/value[] hierarchical
-+ name/children[] hierarchical
+++ key/value[] hierarchical
+++ name/children[] hierarchical
 
