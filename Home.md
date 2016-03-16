@@ -42,37 +42,37 @@ The total population of all possible columns:
             {field:"Year",shorttext:"Year",type:"string"},
             {field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},
             {field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},
-                {field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return d["Apricots"];
-                    }},
-                {field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return (d["Apples"] * 10000);
-                    }
-                },
-                {field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",
-                    calculator: function (d) {
-                        return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;
-                    }
+            {field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",
+                calculator: function (d) {
+                    return d["Apricots"];
+                }},
+            {field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",
+                calculator: function (d) {
+                    return (d["Apples"] * 10000);
                 }
-            ];
+            },
+            {field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",
+                calculator: function (d) {
+                    return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;
+                }
+            }
+        ];
             
 The columns that appear in the output dataset:
 
-           columns = {
-                values: [
-                    {field:"Apples",aggregation:"sum"},
-                    {field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, 
-                    {field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {
-                        var retvalue = 0;
-                        for (var i = 0; i < d.length; i++) {
-                            retvalue += +d[i]/2;
-                        }
-                        return retvalue;
-                    }}
-                ]
-            };
+      columns = {
+           values: [
+               {field:"Apples",aggregation:"sum"},
+               {field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, 
+               {field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {
+                   var retvalue = 0;
+                   for (var i = 0; i < d.length; i++) {
+                       retvalue += +d[i]/2;
+                   }
+                   return retvalue;
+               }}
+           ]
+       };
             
 Filter out rows where the location is Singapore (no offence!) plus an arbitrary numeric filter:
 
