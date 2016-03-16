@@ -19,4 +19,9 @@ I needed a way to:
 * Output the data in d3 form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
 * Draw neat charts ==> d3! Easy, effective, and brilliant
 
- 
+## What does .dz() do? 
+.dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
+* data is read in using a separate processes such as d3.csv()
+* and is passed in (.dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
+* An array of columns is passed in (.dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any calculations that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available. 
+* An array of row groupings and filters is passed in (.dz().rows(rows)) 
