@@ -37,26 +37,26 @@ Not yet available because it's undergoing testing.
 ## Example JSON objects
 The total population of all possible columns:
 
-        `datacolumns = [`
-            `{field:"Location",shorttext:"Shop",type:"string"},`
-            `{field:"Year",shorttext:"Year",type:"string"},`
-            `{field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},`
-            `{field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},`
-                `{field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",`
-                    `calculator: function (d) {`
-                        `return d["Apricots"];`
-                    `}},`
-                `{field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",`
-                    `calculator: function (d) {`
-                        `return (d["Apples"] * 10000);`
-                    `}`
-                `},`
-                `{field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",`
-                    `calculator: function (d) {`
-                        `return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;`
-                    `}`
-                `}`
-            `];`
+        datacolumns = [
+            {field:"Location",shorttext:"Shop",type:"string"},
+            {field:"Year",shorttext:"Year",type:"string"},
+            {field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},
+            {field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},
+                {field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return d["Apricots"];
+                    }},
+                {field:"Mashed Apples",shorttext:"Mashed apples",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return (d["Apples"] * 10000);
+                    }
+                },
+                {field:"Random",shorttext:"Random Numbers",type:"number",format:"{0:n0}",
+                    calculator: function (d) {
+                        return Math.floor(Math.random() * (10000 - 0 + 1)) + 0;
+                    }
+                }
+            ];
             
 The columns that appear in the output dataset:
             columns = {
@@ -82,21 +82,20 @@ Filter out rows where the location is Singapore (no offence!) plus an arbitrary 
                             }
                             return true;
                         }
-                    }
+                    },
                     {filter: function (d) {
                             if (d["Apples"] >22 && +d["Apples"]===+d["Apricots"]) {
                                 return true;
                             }
                         }
                     }
-                ],
+                ]
                 
 Group rows into an arbitrary number of levels:
-                groups: [
-                    {field:"Year",sort:false},
-                    {field:"Location",sort:true}
-                ]
-            };
+    groups: [
+        {field:"Year",sort:false},
+        {field:"Location",sort:true}
+    ];
 
 ## Under the covers
 * Row grouping uses d3.nest()
