@@ -35,12 +35,13 @@ And do it all through some sort of structured API-like interface.
 Not yet available because it's undergoing testing. 
 
 ## Example JSON objects
-The total population of all possible columns
+The total population of all possible columns:
+
         `datacolumns = [`
-                `{field:"Location",shorttext:"Shop",type:"string"},`
-                `{field:"Year",shorttext:"Year",type:"string"},`
-                `{field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},`
-                `{field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},`
+            `{field:"Location",shorttext:"Shop",type:"string"},`
+            `{field:"Year",shorttext:"Year",type:"string"},`
+            `{field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},`
+            `{field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},`
                 `{field:"Apricots2",shorttext:"A clone of Apricots",type:"number",format:"{0:n0}",`
                     `calculator: function (d) {`
                         `return d["Apricots"];`
