@@ -1,4 +1,4 @@
-# .dz() API Reference#
+# dz() API Reference#
 ##Introduction
 D3 is very good at ingesting data. For example:
 * [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
@@ -22,23 +22,23 @@ I needed a way to:
 
 And do it all through some sort of structured API-like interface. 
 
-## What does .dz() do? 
-.dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
+## What does dz() do? 
+dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
 * data is read in using a separate processes such as d3.csv()
-* and is passed in (.dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
-* An array of columns is passed in (.dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any new calculator columns that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available.
-* An array of row groupings and filters is passed in (.dz().rows(rows)). Groupings result in nested data while filters exclude rows from the final data set.
-* An array of columns is passed in (.dz().columns(columns)). These are the columns that will appear in the final dataset. This subset of columns-model separates the calculate from the present at a data level.
-* .dz().data() is always returned. This is the final dataset in row/column key/value format in whatever state it is in when called. Obviously it's the version after applying .columns and .rows that is probably the one that is needed.
-* If the data shape that is needed is key/value[] hierarchical or name/children[] hierarchical then the data in that format will be returned via .dz().hierarchicaldata("keyvalue") or .dz().hierarchicaldata("namechildren")
+* and is passed in (dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
+* An array of columns is passed in (dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any new calculator columns that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available.
+* An array of row groupings and filters is passed in (dz().rows(rows)). Groupings result in nested data while filters exclude rows from the final data set.
+* An array of columns is passed in (dz().columns(columns)). These are the columns that will appear in the final dataset. This subset of columns-model separates the calculate from the present at a data level.
+* dz().data() is always returned. This is the final dataset in row/column key/value format in whatever state it is in when called. Obviously it's the version after applying .columns and .rows that is probably the one that is needed.
+* If the data shape that is needed is key/value[] hierarchical or name/children[] hierarchical then the data in that format will be returned via dz().hierarchicaldata("keyvalue") or dz().hierarchicaldata("namechildren")
 ## Where is it?
-Not yet available because it's undergoing testing. 
+Not yet available because it's undergoing testing. But so far, so good. 
 
 ## Example JSON objects
 The total population of all possible columns:
 
         datacolumns = [
-            {field:"Location",shorttext:"Shop",type:"string"},
+            {field:"Location",shorttext:"Global Location",type:"string"},
             {field:"Year",shorttext:"Year",type:"string"},
             {field:"Apples",shorttext:"Apples",type:"number",format:"{0:n2}"},
             {field:"Apricots",shorttext:"Apricots",type:"number",format:"{0:n0}"},
@@ -64,17 +64,19 @@ The columns that appear in the output dataset:
            values: [
                {field:"Apples",aggregation:"sum"},
                {field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, 
-               {field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {
-                   var retvalue = 0;
-                   for (var i = 0; i < d.length; i++) {
-                       retvalue += +d[i]/2;
+               {field:"Mashed Apples",aggregation:"calculate",
+                   calculator:function (d) {
+                       var retvalue = 0;
+                       for (var i = 0; i < d.length; i++) {
+                           retvalue += +d[i]/2;
+                       }
+                       return retvalue;
                    }
-                   return retvalue;
-               }}
+               }
            ]
        };
             
-Filter out rows where the location is Singapore (no offence!) plus an arbitrary numeric filter:
+Filter out rows where the location is Singapore plus add a complex numeric filter:
 
             rows = {
                 filters: [
