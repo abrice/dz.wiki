@@ -59,23 +59,24 @@ The total population of all possible columns:
             ];
             
 The columns that appear in the output dataset:
-           `columns = {`
-                `values: [`
-                    `{field:"Apples",aggregation:"sum"},`
-                    `{field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, `
-                    `{field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {`
-                        `var retvalue = 0;`
-                        `for (var i = 0; i < d.length; i++) {`
-                            `retvalue += +d[i]/2;`
-                        `}`
-                        `return retvalue;`
-                    `}}`
-                `]`
-            `};`
+
+           columns = {
+                values: [
+                    {field:"Apples",aggregation:"sum"},
+                    {field:"Apricots2",aggregation:"mean",format:"{0:n6}"}, 
+                    {field:"Mashed Apples",aggregation:"calculate",calculator:function (d) {
+                        var retvalue = 0;
+                        for (var i = 0; i < d.length; i++) {
+                            retvalue += +d[i]/2;
+                        }
+                        return retvalue;
+                    }}
+                ]
+            };
             
 Filter out rows where the location is Singapore (no offence!) plus an arbitrary numeric filter:
 
-            `rows = {
+            rows = {
                 filters: [
                     {filter: function (d) {
                             if (d["Location"] === "Singapore") {
@@ -90,14 +91,14 @@ Filter out rows where the location is Singapore (no offence!) plus an arbitrary 
                             }
                         }
                     }
-                ]`
+                ]
                 
 Group rows into an arbitrary number of levels:
 
-    `groups: [
+    groups: [
         {field:"Year",sort:false},
         {field:"Location",sort:true}
-    ];`
+    ];
 
 ## Under the covers
 * Row grouping uses d3.nest()
