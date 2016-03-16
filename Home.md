@@ -17,7 +17,7 @@ I needed a way to:
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
 * Extract multiple views, based on different row/column selections) from the same base data
-* Output the data in d3 form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
+* Output the data in d3-ready form such as row/column array, key/values[] hierarchical, or name/children[] hierarchical
 * Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
 
 And do it all through some sort of structured API-like interface. 
