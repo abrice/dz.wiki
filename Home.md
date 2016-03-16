@@ -74,24 +74,26 @@ The columns that appear in the output dataset:
             `};`
             
 Filter out rows where the location is Singapore (no offence!) plus an arbitrary numeric filter:
-            `rows = {`
-                `filters: [`
-                    `{filter: function (d) {`
-                            `if (d["Location"] === "Singapore") {`
-                                `return false;`
-                            `}`
-                            `return true;`
-                        `}`
-                    `},`
-                    `{filter: function (d) {`
-                            `if (d["Apples"] >22 && +d["Apples"]===+d["Apricots"]) {`
-                                `return true;`
-                            `}`
-                        `}`
-                    `}`
-                `]`
+
+            `rows = {
+                filters: [
+                    {filter: function (d) {
+                            if (d["Location"] === "Singapore") {
+                                return false;
+                            }
+                            return true;
+                        }
+                    },
+                    {filter: function (d) {
+                            if (d["Apples"] >22 && +d["Apples"]===+d["Apricots"]) {
+                                return true;
+                            }
+                        }
+                    }
+                ]`
                 
 Group rows into an arbitrary number of levels:
+
     `groups: [
         {field:"Year",sort:false},
         {field:"Location",sort:true}
