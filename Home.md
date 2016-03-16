@@ -17,7 +17,7 @@ I needed a way to:
 * Structure multiple sets of arbitrary columns from an initial population of columns
 * Easily format the data in those columns
 * Output the data in d3 form:
-    row/column array
-    key/value[] hierarchical
-    name/children[] hierarchical
+*     row/column array
+*     key/value[] hierarchical
+*     name/children[] hierarchical
 
