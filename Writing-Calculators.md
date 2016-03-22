@@ -1,4 +1,4 @@
-# Writing Calculators
+## Calculators are javascript functions
 Calculators are javascript functions that return a value. As a function they receive as input the current row of data and they return a single item back. 
 
 **Importantly**, Functions are applied before filters and groupings so the function will be called one time for every row of the original data. 
