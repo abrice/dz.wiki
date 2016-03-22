@@ -13,8 +13,21 @@ Calculators are javascript functions that return a value. As a function they rec
 * Or a calculation on a field value can be returned:
 `return +d("field1")/100;`
 * Or complex calculations are possible with the result being returned.
+
 `var returnvalue = +d("field1") * +d("field2");
 return returnvalue;`
+
 the text "field1" and "field2" would be the fieldnames you have used for the columns.
+
+Functions can be used on text fields as well as number fields:
+* A value to text conversion can be returned. So assuming field1 is one of 0,1,2 then:
+var t = ["Red","Amber","Green"];
+`return t[+d("field1")];`
+
+will return "Amber" if field1 = 1
+* Any javascript string function is available:
+`return d("field1").sub(3,3);`
+
+would return three middle characters from the string in field1.
 
 The function is tested against the first row of the full data. If it fails then it is ignored. 
