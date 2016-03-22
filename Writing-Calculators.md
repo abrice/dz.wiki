@@ -15,7 +15,6 @@ Calculators are javascript functions that return a value. As a function they rec
 * Or complex calculations are possible with the result being returned.
 
         `var returnvalue = +d("field1") * +d("field2");
-
         return returnvalue;`
 
 the text "field1" and "field2" would be the fieldnames you have used for the columns.
