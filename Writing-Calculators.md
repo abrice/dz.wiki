@@ -9,7 +9,7 @@ Calculators are javascript functions that return a value. As a function they rec
 * Or a calculation is possible:
 `return 100 + 10;`
 * Or a field value can be returned:
-`return d("field1");`
+`return d("field1");` Note that it doesn't have to be the field for the current column. All preceding columns are available.
 * Or a calculation on a field value can be returned:
 `return +d("field1")/100;`
 * Or complex calculations are possible with the result being returned.
