@@ -40,4 +40,10 @@ will return "Amber" if field1 = 1
 
 would return three middle characters from the string in field1.
 
-The function is tested against the first row of the full data. If it fails then it is ignored. 
+### Accessing fields
+Fields can be accessed either:
+* By their fieldname in the form d("fieldname"]  That includes the quotes and the brackets
+* By the field index in the form d([x]) where x is the numeric index of the column in the set of all columns
+
+### Trying out a function
+The function is tested against the first row of the full data on [Apply]. If it fails then it is ignored. 
