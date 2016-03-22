@@ -1,5 +1,5 @@
 ### Calculators are javascript functions
-Calculators are javascript functions that return a value. As a function they receive as input the current row of data and they return a single item back. 
+Calculators are javascript functions that return a value. As a function they receive as input the current row of data and they return a single value back. That value is then stored in the column for the current row.
 
 **Importantly**, Functions are applied before filters and groupings so the function will be called one time for every row of the original data. 
 
