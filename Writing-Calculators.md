@@ -3,13 +3,15 @@ Calculators are javascript functions that return a value. As a function they rec
 
 **Importantly**, Functions are applied before filters and groupings so the function will be called one time for every row of the original data. 
 
-* If there is no function code then nothing is returned so the column value will be empty
-* In basic form, a value is returned:
+* If there is no code in the function then nothing is returned so the column value will be empty
+* In basic form, a value can be returned:
 `return 100;`
 * Or a calculation is possible:
 `return 100 + 10;`
 * Or a field value can be returned:
 `return d("field1");`
+* Or a calculation on a field value can be returned:
+`return +d("field1")/100;`
 * Or complex calculations are possible with the result being returned.
 `var returnvalue = +d("field1") * +d("field2");
 return returnvalue;`
