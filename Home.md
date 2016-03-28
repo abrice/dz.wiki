@@ -33,23 +33,16 @@ The trouble with data is that it needs poking and prodding. It needs to be slice
 
 And do it all through some sort of structured API-like interface. 
 
-Then, Step 3:
-* Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
-
-
-
-
- 
-
-Then d3 and javascript can be used to arbitrarily manipulate and then graphically present the data that has just been ingested. Fantastic. It really is. 
-
-The challenge though is that I spend a lot of time doing that data manipulation bit. It gets worse if I'm at the data-play stage where I'm testing out various calculations and flows of data so columns get added/removed, data gets filtered and grouped, etc, etc. And all this is before I get to the really fun part of d3-ing the data graphically. Which often then means changing the shape of the data from table/row to hierarchical or having multiple shapes so a dendrogram can also have a table of its own underlying data on the same page. With some nice sub-charts as well. I seem to forever be reformatting data. 
-
 Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table into .csv/.json takes time. And if you change your mind, you have to do it all again. And again. And if you actually need a hierarchical data structure, good luck...
 
+So, d3() does this middle bit, creating an API model to simplify data manipulation.
 
+And finally...
 
-## What does dz() do? 
+##Step 3: Draw a chart
+Solution ==> d3! Easy, effective, and brilliant
+
+## What does dz() actually do? 
 dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
 * data is read in using a separate processes such as d3.csv()
 * and is passed in (dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
