@@ -8,11 +8,38 @@ There is always a lot of attention on the chart. That has meant a whole range of
 
 So, dz() tries to address this 'get the data ready' step of the process. Take in data in a standard form, manipulate it according to the passed-in instructions, and then return it in a variety of formats. Do it fast, do it consistently, and do it without too much fiddling. Let the human concentrate on what they are analysing and charting and let the computer worry about the data. That's the theory. 
 
-So, step by step:
+So, step by step...
 
-D3 is very good at ingesting data. For example:
-* [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
-* [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json) to injest a JSON file locally
+##Step 1: Get the data in
+
+Easy, use D3. It is brilliant at ingesting data. It can bring in large files (my largest was 1 million rows) with remarkable speed and it has a very simple interface. Two types of data are common:
+* Comma Seperated Values (csv) which [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) can bring the data in with just a few lines of code. There is an abundance of data on the web in .csv format or in Excel files that are easily converted to .csv format. 
+* Javascript Object Notation (json) which is a bit more specialised but just as easily injested by [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json). Json ingestion into dz() isn't available yet.
+
+The starting point for dz() is a .csv file that is read into the webpage using d3.csv().
+
+* Step 1: Easily ingest data. Solution ==> d3! Easy, effective, and brilliant
+
+##Step 2: Manipulate the data
+Now the data is there, it's in the perfect format, it runs easily into d3, and a magical chart appears. Mostly not. 
+
+The trouble with data is that it needs poking and prodding. It needs to be sliced and diced and generally played with until the right data arrives. The need is to:
+* Create new data elements based on whatever calculations seem appropriate
+* Filter and group rows arbitrarily
+* Structure multiple sets of arbitrary columns from an initial population of columns
+* Easily format the data in those columns
+* Extract multiple views, based on different row/column selections from the same base data
+* Output the data in d3-ready form such as row/column array, key/value[] hierarchical, or name/children[] hierarchical
+
+And do it all through some sort of structured API-like interface. 
+
+Then, Step 3:
+* Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
+
+
+
+
+ 
 
 Then d3 and javascript can be used to arbitrarily manipulate and then graphically present the data that has just been ingested. Fantastic. It really is. 
 
@@ -20,17 +47,7 @@ The challenge though is that I spend a lot of time doing that data manipulation 
 
 Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table into .csv/.json takes time. And if you change your mind, you have to do it all again. And again. And if you actually need a hierarchical data structure, good luck...
 
-I needed a way to:
-* Easily ingest data. Solution ==> d3! Easy, effective, and brilliant
-* Create new data elements based on whatever calculations seemed appropriate
-* Filter and group rows arbitrarily
-* Structure multiple sets of arbitrary columns from an initial population of columns
-* Easily format the data in those columns
-* Extract multiple views, based on different row/column selections) from the same base data
-* Output the data in d3-ready form such as row/column array, key/values[] hierarchical, or name/children[] hierarchical
-* Draw neat charts. Solution ==> d3! Easy, effective, and brilliant
 
-And do it all through some sort of structured API-like interface. 
 
 ## What does dz() do? 
 dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
