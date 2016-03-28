@@ -45,17 +45,23 @@ Solution ==> d3! Easy, effective, and brilliant
 ## What does dz() actually do? 
 dz() adopts the Mike Bostock closure/chaining model to try and simplify the data preparation phase in a consistent and reusable manner. The emphasis is on simple. The conceptual flow is:
 * data is read in using a separate processes such as d3.csv()
-* and is passed in (dz().basedata(data)). This data is not changed and can always be requested back as dz().basedata().
-* An array of columns is passed in (dz().datacolumns(columns)) which describe the columns that should be extracted from the basedata plus any default formats and any new calculator columns that are needed. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available.
-* An array of row groupings and filters is passed in (dz().rows(rows)). Groupings result in nested data while filters include or exclude rows from the final data set.
-* An array of columns is passed in (dz().columns(columns)). These are the columns that will appear in the final dataset. This subset of columns-model separates the calculate from the present at a data level.
-* dz().data() is always returned. This is the final dataset in row/column key/value format in whatever state it is in when called. Obviously it's the version after applying .columns and .rows that is probably the one that is needed.
-* If the data shape that is needed is key/values[] hierarchical or name/children[] hierarchical then the data in that format will be returned via dz().hierarchicaldata("keyvalue") or dz().hierarchicaldata("namechildren").
 
-## Where is it?
-Not yet available because it's undergoing testing. But so far, so good. 
+Then four function calls are made to dz(). 
 
-## Example JSON objects
+* The .csv data is passed in ==> **dz().basedata(csvdata)**. This basedata is not changed by dz() and can always be requested back as dz().basedata().
+
+* An array of columns is passed in ==> **dz().datacolumns(columns) **which describes all the columns that are available (the master set of columns). There are two types of columns: those that should be extracted from the basedata, and any new columns that need to be calculated. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available. This means an enormous range of manipulations are available in a simple and consistent way. If a new column is needed, pass in dz().datacolumns(columns) again with 'columns' updated.
+* Row specifications are passed in to define row groupings and row filters ==> **dz().rows(rows)**. Groupings result in nested data while filters include or exclude rows from the final data set. Filters are also javascript functions. 
+* An array of columns is passed ==> **dz().columns(columns)**. These are the columns that will appear in the final dataset, the output columns, and they are (obviously) a subset of dz().datacolumns. Using this subset-of-columns approach separates the calculate from the present at a data level making it easy to reuse calculate data consistently.
+
+* dz() always returns the current output dataset in an array format that can then be used for presentation. Obviously it's the version after applying .columns and .rows.
+
+* If the data shape that is needed is key/value[] hierarchical or name/children[] hierarchical then that shape of data can simply be requested and it will be returned instead. Similarly, the data can be passed back in .csv-ready or .json ready format.
+
+* Finally, the entire data specification used to create the returned dataset can be saved as a .json object in a .json file for easy storage, retrieval, or sharing.
+
+## Example json objects passed to dz(): 
+
 The total population of all possible columns:
 
         datacolumns = [
@@ -127,3 +133,7 @@ Group rows into an arbitrary number of levels:
 * Row grouping uses d3.nest()
 * Aggregation calculations use d3.mean(), d3.sum(), etc
 * D3 is required, no other dependencies are present
+
+
+## Where is it?
+Not yet available because it's undergoing testing. But so far, so good. 
