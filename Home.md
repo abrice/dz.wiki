@@ -13,8 +13,8 @@ So, step by step...
 ##Step 1: Get the data in
 
 Easy, use D3. It is brilliant at ingesting data. It can bring in large files (my largest was 1 million rows) with remarkable speed and it has a very simple interface. Two types of data are common:
-* Comma Seperated Values (csv) which [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) can bring the data in with just a few lines of code. There is an abundance of data on the web in .csv format or in Excel files that are easily converted to .csv format. 
-* Javascript Object Notation (json) which is a bit more specialised but just as easily injested by [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json). Json ingestion into dz() isn't available yet.
+* Comma Seperated Values (csv) which [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) can bring in with just a few lines of code. There is an abundance of data on the web in .csv format or in Excel files that are easily converted to .csv format. 
+* Javascript Object Notation (json) which is a bit more specialised but just as easily ingested by [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json). Json ingestion into dz() isn't available yet.
 
 The starting point for dz() is a .csv file that is read into the webpage using d3.csv().
 
