@@ -1,6 +1,8 @@
 # dz() API Reference#
 ##Introduction
-[D3](https://d3js.org/)
+A good chart needs data. The aim of dz() is to make it easier to read in and manipulate data in order to produce a final set that can then be used to produce a chart. dz() means a .csv file can be read in to a webpage and dz() can then be used to slice and dice that data returning it in various formats. 
+
+Dz() is written in javascript and is designed to work with [D3](https://d3js.org/) and, under the covers, uses D3 functionality. That means you must load the D3 library first for dz() to work.
 
 D3 is very good at ingesting data. For example:
 * [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
