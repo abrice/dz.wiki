@@ -1,5 +1,7 @@
 # dz() API Reference#
 ##Introduction
+[D3](https://d3js.org/)
+
 D3 is very good at ingesting data. For example:
 * [d3.csv()](https://github.com/mbostock/d3/wiki/CSV) to ingest .csv via a webserver and
 * [d3.json()](https://github.com/mbostock/d3/wiki/Requests#d3_json) to injest a JSON file locally
