@@ -35,7 +35,7 @@ And do it all through some sort of structured API-like interface.
 
 Excel is the solution I hear you say. Sometimes it is, but often it's as much trouble as coded manipulation. A simple extract of a pivot table into .csv/.json takes time. And if you change your mind, you have to do it all again. And again. And if you actually need a hierarchical data structure, good luck...
 
-So, d3() does this middle bit, creating an API model to simplify data manipulation.
+So, **d3() does this middle bit, creating an API model to simplify data manipulation.**
 
 And finally...
 
@@ -124,10 +124,22 @@ Filter out rows where the location is Singapore plus add a complex numeric filte
                 
 Group rows into an arbitrary number of levels:
 
-    groups: [
+    rows.groups: [
         {field:"Year",sort:false},
         {field:"Location",sort:true}
     ];
+
+###Calling dz()
+ var presentationdata = dz().datacolumns(datacolumns)
+                            .rows(rows)
+                            .columns(columns);
+
+To now just see the data by year change rows.groups to:
+    rows.groups: [
+        {field:"Year",sort:false}
+    ];
+
+and presentationdata  = presentationdata.rows(rows);
 
 ## Under the covers
 * Row grouping uses d3.nest()
