@@ -1,6 +1,6 @@
 # dz() API Reference#
 ##Introduction
-A good chart needs data. The aim of dz() is to make it easier to manipulate data in order to produce a final set that can be used to produce a chart. 
+A good chart needs data. The aim of dz() is to make it easier to manipulate data in order to produce a final set that can be used to produce a chart. d3() is an API construct that simplifies and standardises data manipulation.
 
 Dz() is written in javascript and requires [D3](https://d3js.org/) to be loaded first. 
 
