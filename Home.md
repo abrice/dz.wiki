@@ -50,7 +50,7 @@ Then four function calls are made to dz().
 
 * The .csv data is passed in ==> **dz().basedata(csvdata)**. This basedata is not changed by dz() and can always be requested back as dz().basedata().
 
-* An array of columns is passed in ==> **dz().datacolumns(columns) **which describes all the columns that are available (the master set of columns). There are two types of columns: those that should be extracted from the basedata, and any new columns that need to be calculated. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available. This means an enormous range of manipulations are available in a simple and consistent way. If a new column is needed, pass in dz().datacolumns(columns) again with 'columns' updated.
+* An array of columns is passed in ==> **dz().datacolumns(columns)** which describes all the columns that are available (the master set of columns). There are two types of columns: those that should be extracted from the basedata, and any new columns that need to be calculated. Column calculators are just like in d3 (function (d,i) {}) and all columns (basedata and earlier calculations) are available. This means an enormous range of manipulations are available in a simple and consistent way. If a new column is needed, pass in dz().datacolumns(columns) again with 'columns' updated.
 * Row specifications are passed in to define row groupings and row filters ==> **dz().rows(rows)**. Groupings result in nested data while filters include or exclude rows from the final data set. Filters are also javascript functions. 
 * An array of columns is passed ==> **dz().columns(columns)**. These are the columns that will appear in the final dataset, the output columns, and they are (obviously) a subset of dz().datacolumns. Using this subset-of-columns approach separates the calculate from the present at a data level making it easy to reuse calculate data consistently.
 
@@ -130,9 +130,7 @@ Group rows into an arbitrary number of levels:
     ];
 
 ###Calling dz()
- var presentationdata = dz().datacolumns(datacolumns)
-                            .rows(rows)
-                            .columns(columns);
+ var presentationdata = dz().basedata(csvdata).datacolumns(datacolumns).rows(rows).columns(columns);
 
 To now just see the data by year change rows.groups to:
     rows.groups: [
