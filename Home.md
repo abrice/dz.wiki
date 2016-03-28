@@ -4,7 +4,7 @@ A good chart needs data. The aim of dz() is to make it easier to manipulate data
 
 Dz() is written in javascript and requires [D3](https://d3js.org/) to be loaded first. 
 
-There is always a lot of attention on the chart. That has meant a whole range of libraries have evolved to try and make it easier to use  d3 to produce charts. That's very useful, but the first thing that is needed is data! And getting data in to a web page, filtering it, recalculating and rearranging it, and then getting it into the right format for a table, a chart, a treemap, a sankey, a dendogram, all gets a bit complicated and bespoke. 
+There is always a lot of attention on the chart. That has meant a whole range of libraries have evolved to try and make it easier to use  d3 to produce charts. That's very useful, but the first thing that is needed is data! And getting data into a web page, filtering it, recalculating and rearranging it, and then getting it into the right format for a table, a chart, a treemap, a sankey, a dendogram, all gets a bit complicated and bespoke. 
 
 So, dz() tries to address this 'get the data ready' step of the process. Take in data in a standard form, manipulate it according to the passed-in instructions, and then return it in a variety of formats. Do it fast, do it consistently, and do it without too much fiddling. Let the human concentrate on what they are analysing and charting and let the computer worry about the data. That's the theory. 
 
